@@ -2724,9 +2724,15 @@ img[data-src] {
 
 .news-gallery {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: var(--space-3);
+  /* One row that scrolls sideways, rather than a second row holding one
+     thumbnail. The padding keeps the focus ring inside the scroll box. */
+  overflow-x: auto;
+  padding: 3px;
+  margin-left: -3px;
+  margin-right: -3px;
+  scrollbar-width: thin;
 }
 
 .news-gallery-thumb {
