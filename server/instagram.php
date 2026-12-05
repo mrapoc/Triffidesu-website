@@ -335,10 +335,26 @@ function ig_title(array $post): string
         $line = trim($line);
         if (!preg_match('/\p{L}{3}/u', $line)) continue;
         if (preg_match('/^(.{12,}?[.!?])(\s|$)/u', $line, $m)) $line = $m[1];
-        return ig_truncate(rtrim($line, '.'), 70);
+        return ig_short_title(rtrim($line, '.'), 70);
     }
     $date = ig_date($post['timestamp']);
     return 'Triffid Explorers' . ($date ? ", $date" : '');
+}
+
+// A long opening sentence is cut where a clause ends, if one does far enough
+// in, so the title still reads as a whole phrase. Otherwise it is cut at a
+// word, without leaving a dangling "for a" in front of the ellipsis.
+function ig_short_title(string $text, int $max): string
+{
+    if (mb_strlen($text) <= $max) return $text;
+    $head = mb_substr($text, 0, $max);
+    if (preg_match_all('/\s[-–—]\s|[,:;]\s/u', $head, $m, PREG_OFFSET_CAPTURE)) {
+        $cut = rtrim(substr($head, 0, end($m[0])[1]));
+        if (mb_strlen($cut) >= 24) return $cut;
+    }
+    $cut = preg_replace('/…$/u', '', ig_truncate($text, $max));
+    $cut = preg_replace('/(\s+(a|an|the|of|to|for|and|or|but|with|at|in|on|by|from|we|our|it|is|was))+$/iu', '', $cut);
+    return rtrim($cut, ' ,;:-') . '…';
 }
 
 function ig_description(array $post, string $title): string
