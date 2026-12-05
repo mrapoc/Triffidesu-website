@@ -365,11 +365,14 @@ function ig_h(string $text): string
 
 // Instagram captions are plain text with meaning carried by line breaks. The
 // same treatment as renderCaption() in js/main.js.
-function ig_caption_html(string $caption): string
+// $title drops an opening paragraph that only repeats the page's heading.
+function ig_caption_html(string $caption, string $title = ''): string
 {
     $text = ig_clean_caption($caption);
+    $paras = preg_split('/\n\s*\n/u', $text);
+    if ($title !== '' && count($paras) > 1 && ig_plain_words($paras[0]) === ig_plain_words($title)) array_shift($paras);
     $html = '';
-    foreach (preg_split('/\n\s*\n/u', $text) as $para) {
+    foreach ($paras as $para) {
         $para = trim($para);
         if ($para === '') continue;
         $para = preg_replace('/(^|\s)(#[\wÀ-ɏ]+)/u', '$1<span class="caption-tag">$2</span>', ig_h($para));
@@ -377,6 +380,11 @@ function ig_caption_html(string $caption): string
         $html .= '<p>' . str_replace("\n", '<br>', $para) . "</p>\n";
     }
     return $html;
+}
+
+function ig_plain_words(string $text): string
+{
+    return trim(preg_replace('/[^\p{L}\p{N}]+/u', ' ', mb_strtolower($text)));
 }
 
 function ig_alt(array $post, string $fallback): string
@@ -506,7 +514,7 @@ function ig_post_page(string $template, array $post, ?array $newer, ?array $olde
         . '<h1 class="display-2">' . ig_h($post['title']) . '</h1>'
         . '</header>'
         . ($leadPhoto ? '<div class="news-lead">' . $leadPhoto . '</div>' : '')
-        . '<div class="prose post-caption news-caption">' . ig_caption_html($post['caption']) . '</div>'
+        . '<div class="prose post-caption news-caption">' . ig_caption_html($post['caption'], $post['title']) . '</div>'
         . ($morePhotos ? '<div class="news-photos">' . $morePhotos . '</div>' : '')
         . '<div class="news-actions">'
         . '<a class="btn" href="mailto:hello@triffidesu.co.uk?subject=Arranging%20a%20first%20visit%20to%20Triffid%20Explorers">Arrange a visit <span class="arrow" aria-hidden="true">&rarr;</span></a>'
