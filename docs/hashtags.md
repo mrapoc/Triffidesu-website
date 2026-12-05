@@ -31,7 +31,7 @@ words, it usually lands correctly on its own.
 | service, community, remembrance, parade, volunteering, fundraising, silence, reflection, poppy | **Community service** card and filter |
 | wide games, games night, hut night, night hike, cooking, crafts, creative, paracord, woggle, cricket, football, sport, quiz, pizza | **Wide games & evenings** card and filter |
 | climbing, karting, paintball, Monopoly Run, day out, trip | **Big days out** card and filter |
-| DofE, expedition, bronze, silver, gold, navigation | **DofE** strip on the Duke of Edinburgh page |
+| DofE, Duke of Edinburgh, expedition | **DofE** strip on the Duke of Edinburgh page (so say "DofE" in the caption) |
 | first aid, emergency aid, skills, map reading, training | **Skills** cards |
 
 Capital letters don't matter. Plurals don't matter (`tents` works as well as

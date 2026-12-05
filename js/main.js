@@ -284,7 +284,9 @@ document.addEventListener('DOMContentLoaded', function () {
     games: ['widegames', 'widegame', 'gamesnight', 'games', 'evening', 'hutnight', 'nighthike', 'cooking', 'crafts', 'craft',
       'cricket', 'football', 'rounders', 'dodgeball', 'sport', 'sports', 'creative', 'paracord', 'woggle', 'keyring', 'keyrings', 'quiz', 'tasting', 'pizza'],
     daysout: ['daysout', 'dayout', 'climbing', 'climb', 'karting', 'gokarting', 'gokart', 'paintball', 'paintballing', 'monopolyrun', 'trip', 'tripout'],
-    dofe: ['dofe', 'dukeofedinburgh', 'bronze', 'silver', 'gold', 'expedition', 'navigation', 'navigating'],
+    // Only words that mean DofE. "Navigating" put the Monopoly Run on the DofE
+    // page, and "gold" or "silver" would catch any medal or prize.
+    dofe: ['dofe', 'dukeofedinburgh', 'dukeofed', 'expedition', 'expeditions'],
     skills: ['firstaid', 'emergencyaid', 'aid', 'skills', 'navigation', 'map', 'maps', 'mapreading', 'training'],
   };
 
@@ -419,8 +421,21 @@ document.addEventListener('DOMContentLoaded', function () {
   // that into real paragraphs, and knock hashtags and @mentions back visually
   // so the words people wrote lead. Escapes first, then adds markup: the
   // patterns below can't match inside an HTML entity.
-  function renderCaption(caption, maxLength) {
+  // Captions usually open with a line that becomes the post's title. Where the
+  // title is already shown as a heading, that line would just repeat it.
+  function plainWords(text) {
+    return (text || '').toLowerCase().replace(/[^a-z0-9\u00c0-\u024f]+/g, ' ').trim();
+  }
+
+  function withoutTitleLine(text, title) {
+    var paras = text.split(/\n\s*\n/);
+    if (title && paras.length > 1 && plainWords(paras[0]) === plainWords(title)) paras.shift();
+    return paras.join('\n\n');
+  }
+
+  function renderCaption(caption, maxLength, title) {
     var text = cleanCaption(caption);
+    if (title) text = withoutTitleLine(text, title);
     if (!text) return '';
     if (maxLength) text = truncate(text, maxLength);
 
@@ -478,7 +493,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     html += '<div class="two-col-text">';
     if (dateText) html += '<p class="post-date">' + escapeHtml(dateText) + '</p>';
-    if (caption) html += '<div class="post-caption">' + renderCaption(post.caption, FEATURED_CAPTION_LENGTH) + '</div>';
+    if (post.title) html += '<h3 class="post-title">' + escapeHtml(post.title) + '</h3>';
+    if (caption) html += '<div class="post-caption">' + renderCaption(post.caption, FEATURED_CAPTION_LENGTH, post.title) + '</div>';
     html += '<button type="button" class="btn btn-outline news-read-more">' +
       (wasTruncated ? 'Read the full post' : 'Open this post') + '</button>';
     html += '</div>';
