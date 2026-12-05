@@ -62,6 +62,9 @@ check(ig_slug(['id' => '1', 'timestamp' => '2026-08-15T17:24:51+0000'], 'What a 
 check(ig_slug(['id' => '1', 'timestamp' => '2026-08-15T17:24:51+0000'], 'What a week!', ['2026-08-15-what-a-week' => true]) === '2026-08-15-what-a-week-2', 'slug collision');
 check(ig_slug(['id' => '123456789', 'timestamp' => '2026-08-15T17:24:51+0000'], '⚜️', []) === '2026-08-15-456789', 'slug without words');
 $html = ig_caption_html("Line one\nline two <b>\n\nThanks @james #camp");
+check(strpos(ig_caption_html("🎲 Board games galore!\n\nOur Explorers went out.", 'Board games galore!'), 'galore') === false, 'caption drops an opening line that repeats the title');
+check(strpos(ig_caption_html("Board games galore! And more besides.\n\nOur Explorers went out.", 'Board games galore!'), 'galore') !== false, 'caption keeps an opening line that says more than the title');
+check(strpos(ig_caption_html("Board games galore!", 'Board games galore!'), 'galore') !== false, 'a one-line caption is kept even when it is the title');
 check(str_contains($html, '<p>Line one<br>line two &lt;b&gt;</p>'), 'caption escaped with line breaks');
 check(str_contains($html, '<span class="caption-tag">@james</span>') && str_contains($html, '<span class="caption-tag">#camp</span>'), 'tags and mentions marked');
 

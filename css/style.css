@@ -315,6 +315,13 @@ video {
   display: block;
 }
 
+/* Keeps a photo's width and height attributes as a shape, not a fixed height:
+   without it a 4:3 photo in a narrow column is drawn at its full pixel height,
+   cropped and blown up. */
+img {
+  height: auto;
+}
+
 h1,
 h2,
 h3,
@@ -2563,7 +2570,9 @@ img[data-src] {
 .instagram-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  /* auto-fill, not auto-fit: one or two posts stay tile-sized instead of
+     stretching across the page. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: var(--space-3);
 }
 
@@ -2756,6 +2765,10 @@ img[data-src] {
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   color: var(--text-brand);
+}
+
+.post-title {
+  margin: 0 0 var(--space-3);
 }
 
 .post-caption {
@@ -3139,6 +3152,8 @@ body.lightbox-open {
 }
 
 .news-card-media {
+  display: block;
+  overflow: hidden;
   aspect-ratio: 4 / 3;
   background: var(--navy-05);
 }
