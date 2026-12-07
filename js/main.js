@@ -254,7 +254,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Corner badges, in Instagram's own visual language.
   var BADGE_VIDEO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-  var BADGE_ALBUM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="13" height="13" rx="2"/><path d="M4 8v11a2 2 0 0 0 2 2h11"/></svg>';
 
   // Every post we've been given, so the lightbox can open any of them by index.
   var feedPosts = [];
@@ -574,12 +573,11 @@ document.addEventListener('DOMContentLoaded', function () {
       var post = entry.post;
       var caption = cleanCaption(post.caption);
       var alt = altFor(post, 'Instagram post from Triffid Explorers');
-      var slides = imagesOf(post).length;
       var extra = i >= TILES_BEFORE_MORE ? ' is-hidden' : '';
 
       return '<a class="instagram-post' + extra + '" data-post="' + entry.feedIndex + '" href="' + postHref(post) + '">' +
         '<img ' + imgAttrs(post.image, alt, SIZES_TILE) + ' loading="lazy">' +
-        typeBadge(post, slides) +
+        typeBadge(post) +
         (caption ? '<span class="instagram-post-caption">' + escapeHtml(truncate(caption, 140)) + '</span>' : '') +
         '</a>';
     }).join('');
@@ -593,13 +591,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (withImages.length > TILES_BEFORE_MORE) addShowMore(container, withImages.length);
   }
 
-  function typeBadge(post, slides) {
+  function typeBadge(post) {
     if (post.mediaType === 'VIDEO') {
       return '<span class="instagram-post-type instagram-post-type--video" aria-label="Video">' + BADGE_VIDEO + '</span>';
     }
-    if (slides > 1) {
-      return '<span class="instagram-post-type instagram-post-type--album" aria-label="' + slides + ' photos">' + BADGE_ALBUM + '</span>';
-    }
+    // Nearly every post is an album, so an album badge would mark every tile
+    // and tell nobody anything. Only videos get one.
     return '';
   }
 
@@ -733,11 +730,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     container.innerHTML = matches.map(function (post) {
       var alt = altFor(post, 'Photo from Triffid Explorers');
-      var slides = imagesOf(post).length;
 
       return '<a class="instagram-post" data-post="' + indexOfPost(post) + '" href="' + postHref(post) + '">' +
         '<img ' + imgAttrs(post.image, alt, SIZES_TILE) + ' loading="lazy">' +
-        typeBadge(post, slides) + '</a>';
+        typeBadge(post) + '</a>';
     }).join('');
 
     container.hidden = false;

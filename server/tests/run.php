@@ -58,6 +58,8 @@ check(ig_clean_caption("Great night kayaking!\n\n#kayak #scouts") === 'Great nig
 check(ig_title(['caption' => "What a week! ⚜️🏕️\n\nWe had a brilliant week of camp.", 'timestamp' => '2026-08-15T17:24:51+0000']) === 'What a week!', 'title from opening sentence');
 check(ig_title(['caption' => '🔥🔥 #camp', 'timestamp' => '2026-08-15T17:24:51+0000']) === 'Triffid Explorers, 15 August 2026', 'emoji-only caption gets dated title');
 check(mb_strlen(ig_title(['caption' => str_repeat('Kayaking on the Teme ', 10), 'timestamp' => ''])) <= 71, 'long title truncated');
+check(ig_title(['caption' => "A night of cricket and football - thanks to one of our explorers for organising it all", 'timestamp' => '']) === 'A night of cricket and football', 'long title cut where a clause ends');
+check(ig_title(['caption' => "On Sunday, our Explorers gathered at the top of Mortimer Forest for a quiet moment of reflection.", 'timestamp' => '']) === 'On Sunday, our Explorers gathered at the top of Mortimer Forest…', 'long title cut without a dangling "for a"');
 check(ig_slug(['id' => '1', 'timestamp' => '2026-08-15T17:24:51+0000'], 'What a week!', []) === '2026-08-15-what-a-week', 'slug');
 check(ig_slug(['id' => '1', 'timestamp' => '2026-08-15T17:24:51+0000'], 'What a week!', ['2026-08-15-what-a-week' => true]) === '2026-08-15-what-a-week-2', 'slug collision');
 check(ig_slug(['id' => '123456789', 'timestamp' => '2026-08-15T17:24:51+0000'], '⚜️', []) === '2026-08-15-456789', 'slug without words');
