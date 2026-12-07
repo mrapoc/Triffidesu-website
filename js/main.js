@@ -7,6 +7,30 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
+  // ===== CHRISTMAS =====
+  // From 1 December to 6 January: lights under the header, snow on the hero
+  // and a greeting in its corner (css/style.css, "Christmas"). Decorative, so
+  // hidden from screen readers, and gone again after Twelfth Night.
+  var today = new Date();
+  if (today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6)) {
+    document.documentElement.classList.add('is-festive');
+    var festiveHeader = document.querySelector('.site-header');
+    if (festiveHeader) {
+      var lights = document.createElement('div');
+      lights.className = 'festive-lights';
+      lights.setAttribute('aria-hidden', 'true');
+      // One bulb per 44px of the widest screen likely; the rest are clipped.
+      lights.innerHTML = new Array(Math.ceil(Math.max(window.screen.width, window.innerWidth, 1920) / 44) + 1).join('<i></i>');
+      festiveHeader.appendChild(lights);
+    }
+    var festiveHero = document.querySelector('.hero');
+    if (festiveHero) {
+      festiveHero.insertAdjacentHTML('beforeend',
+        '<div class="festive-snow" aria-hidden="true"></div>' +
+        '<span class="festive-tag" aria-hidden="true">Merry<br>Christmas</span>');
+    }
+  }
+
   // ===== MOBILE NAV TOGGLE =====
   var navToggle = document.getElementById('navToggle');
   var navLinks = document.getElementById('navLinks');
